@@ -4,7 +4,6 @@ date: 2026-12-07
 description: "jambonz 11.1.17 brings least privilege between server tiers, a non-admin database login, private subnets and Session Manager access to the AWS CloudFormation templates, plus LLM fallback and simulations for voice AI agents."
 author: "Dave Horton"
 tags: ["release", "security", "aws", "cloudformation", "self-hosting"]
-draft: true
 faq:
   - question: "Do I have to turn on the new security group rules?"
     answer: "No. On medium and large CloudFormation stacks they apply to every new stack, and to existing stacks when you update them to the 11.1.17 template. If something of your own reached jambonz servers from elsewhere in the VPC, such as a database client on a bastion host or a metrics scraper, add a rule for it."
