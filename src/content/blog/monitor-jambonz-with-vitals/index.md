@@ -49,7 +49,7 @@ Sign up at [vitals.jambonz.org](https://vitals.jambonz.org). You'll be asked for
 things from your jambonz portal: the API endpoint, your account SID, and an API key.
 Click **Validate** and Vitals checks them before it creates anything.
 
-<!-- SCREENSHOT 1: connect.png. Onboarding "Connect your jambonz system", validated, API key masked -->
+![Connect your jambonz system: API endpoint, account SID and a masked API key, validated against the SIP realm, with auto-provisioning checked and the system named Acme Voice](./connect.png)
 
 Your account needs a SIP realm. Leave **Auto-provision test routing** checked, and
 Vitals creates the application, carrier and SIP gateway it needs in your jambonz
@@ -58,7 +58,7 @@ account. If you later delete the system from Vitals, it removes them again.
 Next, click **Run the first test**. Vitals places a call, jambonz answers and plays a
 tone, and you can watch each step as it happens.
 
-<!-- SCREENSHOT 2: first-test.png. "It works, your first test passed" with the timeline -->
+![It works, your first test passed: the live timeline from the SIP INVITE through the answered call](./first-test.png)
 
 ## Step 2: Add More Tests
 
@@ -75,7 +75,7 @@ You choose the speech vendor in the test's **Params** field:
 { "vendor": "deepgram", "language": "en-US" }
 ```
 
-<!-- SCREENSHOT 3: tests.png. Tests page with the demo tests, all passing -->
+![The Tests page with four tests on Acme Voice: websocket echo, speech to text, DTMF, and play tone and hang up](./tests.png)
 
 Run each test once by hand before you schedule it, so that you start from a known good
 state. Tests you run by hand never send alerts.
@@ -96,7 +96,7 @@ For Slack, you need an incoming webhook URL:
 In Vitals, go to **Schedules & alerts → Alert destinations** and click **Add destination**.
 Choose **Slack**, give it a label, and paste the URL into **Target**.
 
-<!-- SCREENSHOT 4: destinations.png. Alert destinations tab after a successful Send test; REDACT the webhook URL -->
+![The Alert destinations tab with a Slack destination named alerts, delivered just now](./destinations.png)
 
 Now click **Send test**. A sample alert should arrive in your channel, and the **Last
 delivery** column will show whether it got there. Do this now, rather than finding out
@@ -115,7 +115,7 @@ On the **Schedules** tab, click **New schedule**. Name it, set how often it runs
 the tests to include, and tick your Slack destination. The free plan can run as often
 as every 30 minutes.
 
-<!-- SCREENSHOT 5: schedule.png. Schedule form with tests and Slack ticked, Confirm failures on (10 s, x2) -->
+![The new schedule form: every 30 minutes, all four tests, Confirm failures on with a 10 second retry and two failures required, alerts to Slack](./schedule.png)
 
 Before you save, look at **Confirm failures before alerting**. When it is off, the first
 failed call sends an alert. When it is on, Vitals retries the failing test after a short
@@ -125,26 +125,31 @@ required, a one-time network blip stays quiet, and a real outage costs you only 
 
 ## What a jambonz Vitals Alert Looks Like
 
-To see the whole sequence, we stopped the feature server on our demo system and waited
-for the next scheduled run. The first message arrives once the failure is confirmed:
+To see the whole sequence, we stopped the feature server on our demo system and clicked
+**Run now** on the schedule. Every test failed, Vitals retried each one 10 seconds later,
+and they failed again. With the failure confirmed, the alerts went out, one for each
+failing test:
 
-<!-- SCREENSHOT 6: slack-alert.png. Slack "opened" message -->
+![Four Slack alerts, one per test, each saying the test is failing on Acme Voice because call setup failed with SIP/2.0 480 Temporarily Unavailable](./slack-alert.png)
 
-It names the test and the system, gives the reason, and links to the run. The run page
-shows how far the call got before it failed:
+Each alert names the test and the system, gives the reason, and links to the run. The
+run page shows how far the call got:
 
-<!-- SCREENSHOT 7: failed-run.png. Failed run detail with timeline -->
-<!-- TODO after capture: one sentence explaining the actual failure reason shown -->
+![The failed run: ERROR on attempt 2 of 2, call setup failed with SIP/2.0 480 Temporarily Unavailable, and the confirmation retry in the timeline](./failed-run.png)
 
-You won't get a new message for every failed call after that. Vitals treats the failure
-as one open issue and sends a reminder every 30 minutes until it is fixed. After we
-started the feature server again, the next scheduled run passed and Vitals sent a
-recovery notice:
+With no feature server to take the call, jambonz rejected the INVITE with
+**480 Temporarily Unavailable**, so Vitals marks the run as an error before any audio
+was exchanged.
 
-<!-- SCREENSHOT 8: slack-recovery.png. Slack reminder and recovery messages together -->
+Each failing test has its own issue, so one outage that breaks four tests sends four
+alerts. After that, you won't get a message for every failed call. Vitals treats each
+failure as one open issue and sends a reminder every 30 minutes until it is fixed.
 
-Each failing test has its own issue, so one outage can produce several messages if it
-breaks several tests.
+After we started the feature server again and ran the schedule, all four tests passed
+and each issue closed with a recovery notice. The first calls after the restart were
+also slow to set up, so two latency warnings opened and closed along the way:
+
+![Slack recovery messages for each test, with how long it was failing, plus two latency warnings and their recoveries](./slack-recovery.png)
 
 ## Slow Calls and Expiring Certificates
 
@@ -166,7 +171,7 @@ The dashboard shows how each system has done over the last 24 hours and lists an
 that needs attention. The status board shows uptime from your scheduled tests over the
 last 30 days.
 
-<!-- SCREENSHOT 9: dashboard.png. Dashboard after at least 24 h of scheduled runs -->
+![The dashboard after the outage: Acme Voice back to green, its 24-hour pass rate, and the recent problem runs under Needs attention](./dashboard.png)
 
 ## What Does jambonz Vitals Cost?
 
