@@ -20,6 +20,10 @@ In this post we'll connect a jambonz system, add a few tests, and set up a Slack
 Then we'll break the system on purpose to see what the alert looks like. Everything
 here works on the free plan.
 
+If you'd rather watch, this seven-minute video walks through the same steps:
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/qcX8t4yZFn0" title="Monitoring jambonz with Vitals: setup, Slack alerts and a real outage" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 Vitals is for self-hosted jambonz systems. If your account is on jambonz.cloud, our team
 already monitors it for you.
 
