@@ -1,11 +1,10 @@
 ---
 title: "Know When Your Phone Calls Break: Monitoring jambonz with Vitals"
 subtitle: "Place real test calls on a schedule, and get a Slack message when one fails"
-date: 2026-12-15
+date: 2026-12-21
 description: "jambonz Vitals places real test calls through your jambonz system and alerts you when they fail. How to connect a system, add tests, and set up Slack alerts on the free plan."
 author: "Dave Horton"
 tags: ["monitoring", "alerting", "vitals", "self-hosted"]
-draft: true
 ---
 
 A server can look perfectly healthy while calls through it are failing. CPU is fine,
